@@ -103,9 +103,14 @@ Resources:
                 Action: cloudformation:CreateChangeSet
                 Resource:
                   Fn::Sub: "arn:${AWS::Partition}:cloudformation:${AWS::Region}:aws:transform/Serverless-2016-10-31"
+              # sam deploy --resolve-s3 checks that SAM created this stack before it
+              # uploads to its bucket.
               - Sid: FindSamArtifactBucket
                 Effect: Allow
-                Action: cloudformation:DescribeStacks
+                Action:
+                  - cloudformation:DescribeStacks
+                  - cloudformation:DescribeStackResource
+                  - cloudformation:GetTemplate
                 Resource:
                   Fn::Sub: "arn:${AWS::Partition}:cloudformation:${AWS::Region}:${AWS::AccountId}:stack/aws-sam-cli-managed-default/*"
               - Sid: ReadTemplates
