@@ -21,7 +21,7 @@ from collections.abc import Callable, Sequence
 from pathlib import Path
 
 # Keep in step with .github/workflows/ci.yml and deploy.yml (tests check this).
-SAM_CLI_VERSION = "1.166.2"
+SAM_CLI_VERSION = "1.176.0"
 REPO_ROOT = Path(__file__).resolve().parents[1]
 LOCAL_CONFIG = "samconfig.local.toml"
 

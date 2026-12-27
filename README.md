@@ -90,7 +90,7 @@ uv run scripts/preview.py tests/fixtures/single_sided_top8.json bracket
 
 The four checks (pytest, ruff check, ruff format, mypy) must pass before a change is merged. GitHub Actions ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs them on every push and pull request, after `uv sync --locked`, which fails if `uv.lock` is out of date with `pyproject.toml`; it then runs `sam validate --lint` and `sam build`. On `main`, a successful CI run deploys the bot ([Automatic deployment from main](#automatic-deployment-from-main)).
 
-SAM CLI can run without installing it, through `uvx --from aws-sam-cli==1.166.2 sam …`, as CI does. [`samconfig.toml`](samconfig.toml) holds the shared defaults: region `eu-central-1`, lint on validate, cached builds, and IAM capability with a change-set prompt on deploy. Set `SAM_CLI_TELEMETRY=0` to opt out of SAM's telemetry.
+SAM CLI can run without installing it, through `uvx --from aws-sam-cli==1.176.0 sam …`, as CI does. [`samconfig.toml`](samconfig.toml) holds the shared defaults: region `eu-central-1`, lint on validate, cached builds, and IAM capability with a change-set prompt on deploy. Set `SAM_CLI_TELEMETRY=0` to opt out of SAM's telemetry.
 
 Work happens on a feature branch from `develop`, merged back into `develop`; `main` is only fast-forwarded to `develop` to release. Commit messages follow Conventional Commits. The rules for changes are in [`CLAUDE.md`](CLAUDE.md).
 
@@ -101,10 +101,10 @@ These steps take you from nothing to a working bot of your own: a Discord applic
 #### 1. Prerequisites
 
 - An AWS account and credentials for it on your machine: [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html), then `aws configure` (or `aws configure sso`). The credentials need to be able to create the stack: CloudFormation, Lambda, IAM roles, S3, CloudWatch Logs and Budgets.
-- [uv](https://docs.astral.sh/uv/). It provides Python 3.14 and runs SAM CLI without installing it (`uvx --from aws-sam-cli==1.166.2 sam …`). If you install [SAM CLI](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/install-sam-cli.html) yourself, plain `sam …` works the same.
+- [uv](https://docs.astral.sh/uv/). It provides Python 3.14 and runs SAM CLI without installing it (`uvx --from aws-sam-cli==1.176.0 sam …`). If you install [SAM CLI](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/install-sam-cli.html) yourself, plain `sam …` works the same.
 - `python3.14` on `PATH` for `sam build`. Check with `python3.14 --version`; `uv python install 3.14` provides it.
 
-The commands below use `sam`. Replace it with `uvx --from aws-sam-cli==1.166.2 sam` if SAM CLI is not installed.
+The commands below use `sam`. Replace it with `uvx --from aws-sam-cli==1.176.0 sam` if SAM CLI is not installed.
 
 #### 2. Create the Discord application
 
