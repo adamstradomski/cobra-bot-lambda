@@ -1,6 +1,6 @@
-anyio==4.15.1
+anyio==4.16.0
     # via httpx
-certifi==2026.7.22
+certifi==2026.11.20
     # via
     #   httpcore
     #   httpx
@@ -10,15 +10,15 @@ h11==0.16.0
     # via httpcore
 httpcore==1.0.9
     # via httpx
-httpx==0.28.1
+httpx==0.29.0
     # via cobra-bot
-idna==3.20
+idna==3.22
     # via
     #   anyio
     #   httpx
-pillow==12.3.0
+pillow==13.0.0
     # via cobra-bot
-pycparser==3.0 ; implementation_name != 'PyPy' and platform_python_implementation != 'PyPy'
+pycparser==3.12 ; implementation_name != 'PyPy' and platform_python_implementation != 'PyPy'
     # via cffi
 pynacl==1.6.2
     # via cobra-bot

@@ -156,7 +156,7 @@ uv run scripts/aws_ops.py logs [WINDOW] [--function …] [--config-env ENV] [--s
 
 **What it reads:** `samconfig.local.toml` in the repository root, written by the first `sam deploy --guided` ([step 3](../README.md#3-deploy-the-stack)). `deploy` and `logs` need it; `build` does not. `logs` takes `stack_name` and `region` from `[ENV.deploy.parameters]`, with the region falling back to `[ENV.global.parameters]`; without a region, SAM uses `eu-central-1` from `samconfig.toml`. AWS credentials come from your usual AWS CLI profile (`AWS_PROFILE` etc.).
 
-**Which `sam`:** `sam` from `PATH` if installed, otherwise `uvx --from aws-sam-cli==1.166.2 sam`, the version CI uses (a test keeps them in step). It prints the command it runs to stderr before running it.
+**Which `sam`:** `sam` from `PATH` if installed, otherwise `uvx --from aws-sam-cli==1.176.0 sam`, the version CI uses (a test keeps them in step). It prints the command it runs to stderr before running it.
 
 **Exit codes:** SAM's own exit code (`0` on success); `0` when Ctrl+C stops `logs tail`; `130` when Ctrl+C stops any other command; `2` invalid arguments, a bad `WINDOW`, neither `sam` nor `uvx` on `PATH`, or `samconfig.local.toml` missing, not valid TOML, without the chosen `--config-env`, or (for `logs`) without a stack name.
 
