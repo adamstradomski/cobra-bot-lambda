@@ -128,6 +128,23 @@ def test_role_statements_are_scoped(bootstrap: Document, role: str) -> None:
         assert "*" not in _resources(statement), statement["Sid"]
 
 
+def test_deploy_role_can_only_read_the_sam_artifact_stack(bootstrap: Document) -> None:
+    """`sam deploy --resolve-s3` verifies SAM's own stack before using its bucket."""
+    (statement,) = (
+        s
+        for s in _statements(bootstrap, "GitHubDeployRole")
+        if s["Sid"] == "FindSamArtifactBucket"
+    )
+
+    assert set(statement["Action"]) == {
+        "cloudformation:DescribeStacks",
+        "cloudformation:DescribeStackResource",
+        "cloudformation:GetTemplate",
+    }
+    (resource,) = _resources(statement)
+    assert "stack/aws-sam-cli-managed-default/*" in resource
+
+
 # Statements on AWS-owned resources, which cannot carry the app stack's name.
 AWS_OWNED = {("CloudFormationExecutionRole", "SamTransform")}
 
